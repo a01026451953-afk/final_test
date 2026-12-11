@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <base href="$FLUTTER_BASE_HREF">
+
+  <meta charset="UTF-8">
+  <meta content="IE=Edge" http-equiv="X-UA-Compatible">
+  <meta name="description" content="A new Flutter project.">
+
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="apple-mobile-web-app-title" content="travel_bookmark">
+  <link rel="apple-touch-icon" href="icons/Icon-192.png">
+
+  <link rel="icon" type="image/png" href="favicon.png"/>
+
+  <title>travel_bookmark</title>
+  <link rel="manifest" href="manifest.json">
+  <script type="text/javascript" src="https://dapi.kakao.com/v2/maps/sdk.js?appkey=47027758ccbd0eb114e30a60fcd12254
+  "></script>
+  <script>
+    window.renderKakaoMap = function(containerId, placesJson) {
+      const container = document.getElementById(containerId);
+      if (!container || typeof kakao === 'undefined') return;
+
+      const places = JSON.parse(placesJson);
+      let centerLat = places.length > 0 ? places[0].lat : 37.5665;
+      let centerLng = places.length > 0 ? places[0].lng : 126.9780;
+
+      const map = new kakao.maps.Map(container, {
+        center: new kakao.maps.LatLng(centerLat, centerLng),
+        level: places.length > 0 ? 8 : 10
+      });
+      const bounds = new kakao.maps.LatLngBounds();
+
+      places.forEach(function(place) {
+        const position = new kakao.maps.LatLng(place.lat, place.lng);
+        const marker = new kakao.maps.Marker({
+          map: map,
+          position: position,
+          title: place.title
+        });
+        const infowindow = new kakao.maps.InfoWindow({
+          content: '<div style="padding:5px 8px;font-size:12px;color:#111;white-space:nowrap;">' + place.title + '</div>'
+        });
+        infowindow.open(map, marker);
+        bounds.extend(position);
+      });
+
+      if (places.length > 1) {
+        map.setBounds(bounds);
+      }
+    };
+  </script>
+</head>
+<body>
+  <script src="flutter_bootstrap.js" async></script>
+</body>
+</html>
