@@ -1,17 +1,11 @@
-# travel_bookmark
+# 나만의 여행지 보관함 (final_test)
 
-A new Flutter project.
+한국관광공사 국문 관광정보 API와 카카오맵 API, Firebase를 연동한 **내 계정 전용 여행지 찜 및 지도 뷰어 웹 앱**입니다.
 
-## Getting Started
+## 배포 주소
+- **GitHub Pages:** https://a01026451953-afk.github.io/final_test/
 
-This project is a starting point for a Flutter application.
-
-A few resources to get you started if this is your first Flutter project:
-
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
-
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+## 주요 기능
+- **회원가입 및 로그인 (Firebase Authentication):** 이메일(ID), 비밀번호, 이름을 입력하여 회원가입하고, 로그인 후 화면에 사용자 이름을 표시합니다.
+- **지역별 관광지 조회 및 지도 뷰어 (관광정보 API & Kakao Maps):** 지역 선택 시 관광지 목록과 이미지를 불러오고 카카오맵 마커로 위치를 표시합니다.
+- **사용자별 개인 여행 보관함 (Cloud Firestore):** 로그인한 사용자 계정의 UID별로 찜한 여행지 데이터를 분리하여 저장하고 관리합니다.
